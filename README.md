@@ -1,9 +1,9 @@
 # CG Consultants | Student visa celebrations
 
-A 16-scene, 115.2-second landscape showcase. The site has no build step. Open index.html directly or serve the folder as a static site. GitHub Pages uses the root of gh-pages.
+Open https://tsrgtm.github.io/CG-Video/ on the TV. Press OK or click the picture once for full screen and sound. If the TV restricts full screen, use its browser menu. The film loops by default. Arrow keys reveal the controls. Press F for full screen, M for sound, Space for pause and Esc to exit full screen.
 
-Click the picture or press F to enter full screen and enable sound. If autoplay with sound is blocked, the presentation starts silently. Move the pointer or tap in full screen to show playback controls. They hide after 2.2 seconds. Space pauses or plays. M toggles sound and Esc leaves full screen.
+The default player uses one native video element with embedded stereo sound. The master runs 115.2 seconds at 1920 x 1080 and 30 fps. Allow about 89 MB per uncached play. For unreliable networks download the site and open index.html locally, or copy media/showcase-v1.mp4 to a USB drive and select Repeat One on the TV.
 
-The player loads the current and upcoming spreads, uses silent H.264 clips and WebP stills, and plays one continuous instrumental loop. The original camera files are not part of the site. Scene templates are in index.html. Timing and animation are in player.js. Styling is in show.css.
+GitHub Pages serves the root of gh-pages. There is no build step. The original browser animation is available separately at animated.html with player.js, motion.js and show.css. Its assets load only when that page opens.
 
 Outfit and Playfair Display use the SIL Open Font License in FONTS.txt. The bundled GSAP file retains its own license notice. Photography, footage, branding and music are separate from the software licenses.
