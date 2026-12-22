@@ -15,10 +15,13 @@ button{background:transparent;color:white;border:0;width:50px;height:50px;border
 button:focus,button:hover{background:#ffc254;color:#142638;outline:0}
 svg{height:24px;width:24px;fill:currentColor;vertical-align:middle}
 #status{font:18px Arial,sans-serif;color:white;padding:0 12px}#status:empty{display:none}
+#load{position:fixed;bottom:5%;left:42%;width:16%;height:4px;background:#fff9}
+#load i{display:block;height:100%;background:#c98914;width:0}
 </style>
 </head>
 <body>
-<video poster="media/opening.jpg" autoplay loop preload="auto" playsinline webkit-playsinline disablepictureinpicture aria-label="CG Consultants student visa celebrations" src="media/showcase-v1.mp4?v=1"></video>
+<video poster="media/opening.jpg" autoplay loop preload="auto" playsinline webkit-playsinline disablepictureinpicture aria-label="CG Consultants student visa celebrations" data-src="media/showcase-v1.mp4?v=1"></video>
+<div id="load"><i></i></div>
 <nav aria-label="Playback"><span id="status" role="status"></span>
 <button id="play"><svg viewBox="0 0 24 24"><path/></svg></button>
 <button id="sound"><svg viewBox="0 0 24 24"><path/></svg></button>
@@ -47,17 +50,42 @@ function wake(){
  navigator.wakeLock.request('screen').then(function(l){lock=l;l.onrelease=function(){lock=null}},function(){})
 }
 function start(auto){
+ if(!v.src)return;
  var p=v.play();
  if(p&&p.then)p.then(function(){},function(e){
   if(e.name==='NotAllowedError'&&auto&&!v.muted){blocked=true;v.muted=true;start(false)}
   else if(e.name!=='AbortError')show()
  })
 }
+var url=v.getAttribute('data-src'),local='',bar=doc.getElementById('load');
+function attach(src){
+ bar.style.display='none';v.src=src;start(true)
+}
+function prepare(){
+ // Replay the same Blob without network seeks at the loop boundary.
+ if(!window.URL||!URL.createObjectURL||!window.XMLHttpRequest||location.protocol==='file:')return attach(url);
+ var req=new XMLHttpRequest();
+ try{
+  req.open('GET',url,true);req.responseType='blob';
+  if(req.responseType!=='blob')return attach(url);
+  req.onprogress=function(e){if(e.lengthComputable)bar.firstChild.style.width=(100*e.loaded/e.total)+'%'};
+  req.onerror=req.onabort=req.ontimeout=function(){attach(url)};
+  req.timeout=180000;
+  req.onload=function(){
+   if(req.status===200&&req.response&&req.response.size===88848323){
+    try{local=URL.createObjectURL(req.response)}catch(e){}
+   }
+   attach(local||url)
+  };
+  req.send()
+ }catch(e){attach(url)}
+}
 function reload(){
  clearTimeout(retry);resume=v.currentTime||resume;v.load();start(false)
 }
 v.onloadedmetadata=function(){if(resume&&resume<v.duration)v.currentTime=resume;resume=0};
 v.onerror=function(){
+ if(local){URL.revokeObjectURL(local);local='';attach(url);return}
  clearTimeout(retry);
  if(v.error&&v.error.code===2&&attempt<5){
   msg.textContent='Reconnecting...';retry=setTimeout(reload,1500*Math.pow(2,attempt++))
@@ -99,7 +127,7 @@ doc.onkeydown=function(e){
  }else return;
  e.preventDefault()
 };
-update();start(true)
+update();prepare()
 })();
 </script>
 </body>
