@@ -45,6 +45,27 @@ const $=id=>document.getElementById(id)
 const stage=$('stage'),screen=$('screen'),controls=$('controls'),bed=$('bed'),play=$('transport'),sound=$('sound'),expand=$('expand')
 const scenes=Array.from(document.querySelectorAll('template[data-index]'))
 const seconds=7.2,period=seconds*scenes.length
+const local=location.protocol==='file:'
+const cache=new Map()
+async function cached(url){
+ if(local)return url
+ if(!cache.has(url))cache.set(url,(async()=>{
+  for(let attempt=0;attempt<3;attempt++){
+   try{
+    const res=await fetch(url,{cache:'force-cache'})
+    if(!res.ok)throw Error('HTTP '+res.status)
+    const blob=await res.blob()
+    const expected=Number(res.headers.get('content-length'))
+    if(expected&&blob.size!==expected)throw Error('Incomplete media')
+    return URL.createObjectURL(blob)
+   }catch{await new Promise(resolve=>setTimeout(resolve,300*(attempt+1)))}
+  }
+  cache.delete(url)
+  return url
+ })())
+ return cache.get(url)
+}
+let running=false
 let current,next,started=performance.now(),held=0,paused=false,silent=true,timer,wake,wasHidden=false
 function size(){
  const scale=Math.min(screen.clientWidth/1920,screen.clientHeight/1080)
@@ -55,30 +76,43 @@ window.addEventListener('resize',size)
 function make(n){
  const el=scenes[n].content.firstElementChild.cloneNode(true)
  el.classList.add('queued')
+ const ready=[...el.querySelectorAll('video')].map(async v=>{
+  const url=v.dataset.src
+  const blob=await cached(url)
+  if(el.dataset.retired)return
+  v.src=blob
+  v.load()
+  await new Promise(resolve=>{
+   v.addEventListener('canplay',resolve,{once:true})
+   v.addEventListener('error',resolve,{once:true})
+   setTimeout(resolve,5000)
+  })
+ })
  stage.appendChild(el)
+ ready.push(...[...el.querySelectorAll('img')].map(img=>img.decode?.().catch(()=>{})))
  const films=[...el.querySelectorAll('video')].map(v=>{
   v.muted=true
   v.disableRemotePlayback=true
   const delay=v.parentNode.querySelector('.over')?2.55:0
   return {v,delay}
  })
- return {el,n,films,line:animate(gsap,el,n)}
+ return {el,n,films,ready:Promise.all(ready),line:animate(gsap,el,n)}
 }
 function release(scene){
  if(!scene)return
- scene.line.kill()
+ scene.el.dataset.retired='yes';scene.line.kill()
  scene.el.remove()
  for(const {v} of scene.films){v.pause();v.removeAttribute('src');v.load()}
 }
 function cue(c,t){
  for(const {v,delay} of c.films){
   const s=t-delay
-  if(s<0||v.ended||v.error)continue
+  if(!v.src||s<0||v.ended||v.error)continue
   if(v.readyState>=1&&Math.abs(v.currentTime-s)>.36&&s<v.duration-.12&&!v.seeking)v.currentTime=s
   if(v.paused&&!paused&&!document.hidden&&!v.ended)v.play().catch(()=>{})
  }
 }
-function time(){return (held+(paused?0:(performance.now()-started)/1000))%period}
+function time(){if(!running)return 0;return (held+(paused?0:(performance.now()-started)/1000))%period}
 let last=-1
 function show(t){
  const n=Math.min(scenes.length-1,Math.floor(t/seconds)),within=t-n*seconds
@@ -92,9 +126,10 @@ function show(t){
   last=-1
  }
  current.line.seek(within)
- if(within>1.45&&!next)next=make((n+1)%scenes.length)
+ if(within>.7&&!next)next=make((n+1)%scenes.length)
  if(last<0||within-last>.15){
   cue(current,within)
+  if(!silent&&bed.paused&&bed.src&&!bed.error)bed.play().catch(()=>{})
   if(!silent&&!bed.paused&&Math.abs(bed.currentTime-t)>.38&&Math.abs(bed.currentTime-t)<period-.4)bed.currentTime=t
   last=within
  }
@@ -117,7 +152,7 @@ function reveal(){
 }
 function music(on){
  silent=!on
- if(silent||paused||document.hidden){bed.pause();label();return}
+ if(silent||paused||document.hidden||!bed.src){bed.pause();label();return}
  if(bed.readyState>=1)bed.currentTime=time()
  bed.play().catch(e=>{if(e.name!=='AbortError'){silent=true;label()}})
  label()
@@ -139,6 +174,7 @@ function fullscreen(){
 }
 let tried=false
 function firstSound(){
+ if(!running&&!bed.src){bed.src='media/departure.mp3';bed.play().catch(()=>{})}
  if(!tried){tried=true;if(silent)music(true)}
 }
 function launch(){
@@ -173,5 +209,13 @@ document.addEventListener('visibilitychange',()=>{
  }else if(wasHidden){wasHidden=false;pause()}
 })
 bed.volume=.56
-show(0);tick();music(true);keepAwake()
+async function boot(){
+ next=make(0)
+ const audioReady=cached('media/departure.mp3').then(url=>{if(!bed.src||bed.paused){bed.src=url;bed.load()}})
+ await Promise.race([Promise.all([next.ready,document.fonts.ready,audioReady]),new Promise(r=>setTimeout(r,10000))])
+ started=performance.now()
+ running=true
+ show(0);tick();music(!tried||!silent);keepAwake()
+}
+boot()
 })()
