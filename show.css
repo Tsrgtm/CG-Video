@@ -18,8 +18,9 @@
 .tv .window{position:relative;height:632px;width:100%;border-radius:22px;overflow:hidden;background:#eee3cc}
 .tv .face,.tv .over{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 33%}
 .tv .over{z-index:1}
-.tv .shot-mandira .face,.tv .shot-kripa .face,.tv .shot-samir .face,.tv .shot-anmol .face,.tv .shot-furba .face{object-position:50% 53%!important}
+.tv .shot-mandira .face,.tv .shot-kripa .face,.tv .shot-samir .face,.tv .shot-furba .face{object-position:50% 53%!important}
 .tv .party .window .face{height:117%!important;width:117%!important;top:-10%;left:-8.5%;object-position:50% 56%!important}
+.tv .shot-anmol .face{object-position:50% 14%!important}
 .tv .shot-niraj .face{object-position:50% 5% !important}
 .tv .shot-raksha .face{object-position:50% 49%!important}
 
