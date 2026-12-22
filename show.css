@@ -1,0 +1,79 @@
+
+@font-face{font-family:Out;src:url("media/Outfit-Medium.woff2")}
+@font-face{font-family:Out;font-weight:700;src:url("media/Outfit-Bold.woff2")}
+@font-face{font-family:Play;src:url("media/PlayfairDisplay-Italic-VariableFont_wght.woff2");font-style:italic;font-weight:400 900}
+.tv,.tv *{box-sizing:border-box}
+.tv{position:absolute;inset:0;background:#fcf2dc;color:#102b41;overflow:hidden;font:500 44px Out}
+.tv .base,.tv .sky{position:absolute;inset:0;width:100%;height:100%}
+.tv .logo{position:absolute;left:111px;top:72px;width:314px;height:105px;object-fit:contain}
+.tv .sun{position:absolute;left:1290px;top:650px;background:linear-gradient(#ffb931,#ffdd7b);width:476px;height:476px;border-radius:50%;box-shadow:0 0 0 43px #ffbf341c,0 0 0 88px #ffcb391a;mix-blend-mode:multiply;opacity:.75}
+.tv .hills{position:absolute;bottom:0;width:100%;height:100%;mask-image:linear-gradient(transparent 73%,black 91%)}
+.tv .headline{position:absolute;top:313px;left:130px;width:675px}
+.tv .flagbox{display:flex;align-items:center;gap:18px;font:500 33px Out;letter-spacing:4px;text-transform:uppercase;color:#755422}
+.tv .flag{display:block;width:74px;height:44px;box-shadow:0 3px 8px #32280b20;border-radius:5px;overflow:hidden}
+.tv .title{margin-top:33px;font:700 140px/.99 Out;letter-spacing:-7px}
+.tv .script{display:block;color:#a55909;font:650 italic 148px/1.23 Play;letter-spacing:-6px;padding:0 14px 23px 0}
+.tv .album{position:absolute;left:840px;top:165px;display:flex;gap:36px}
+.tv .portrait{width:458px;padding:12px;background:#fffdf7;border-radius:32px;box-shadow:0 24px 46px #4829072b,0 3px 8px #64310813;position:relative}
+.tv .window{position:relative;height:632px;width:100%;border-radius:22px;overflow:hidden;background:#eee3cc}
+.tv .face,.tv .over{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 33%}
+.tv .over{z-index:1}
+.tv .shot-mandira .face,.tv .shot-kripa .face,.tv .shot-samir .face,.tv .shot-anmol .face,.tv .shot-furba .face{object-position:50% 53%!important}
+.tv .party .window .face{height:117%!important;width:117%!important;top:-10%;left:-8.5%;object-position:50% 56%!important}
+.tv .shot-niraj .face{object-position:50% 5% !important}
+.tv .shot-raksha .face{object-position:50% 49%!important}
+
+.tv .over img{width:100%;height:100%;object-fit:cover;object-position:center 33%}
+.tv .caption{display:flex;align-items:center;justify-content:center;gap:17px;min-height:96px;font:500 51px Out;letter-spacing:-1.5px}
+.tv .award{width:47px;height:52px;display:block}
+.tv .arc{position:absolute;width:790px;height:263px;left:0;top:690px;overflow:visible}
+.tv .plane{position:absolute;width:95px;height:75px;left:0;top:690px;offset-path:path('M-50 173 C120 235 420 4 360 141 C276 275 552 127 741 49');offset-rotate:auto}
+.tv .when{position:absolute;top:107px;right:122px;display:flex;gap:11px;align-items:center;color:#6e5027;font:500 29px Out;letter-spacing:5px}
+.tv .when:before{content:"";width:14px;height:14px;background:#d9a43b;border-radius:50%}
+.tv .right .album{left:111px;top:211px}
+.tv .right .headline{left:1146px;top:330px}
+.tv .right .plane,.tv .right .arc{left:1100px;top:720px}
+.tv .right .arc{clip-path:inset(-30px -150px -30px 0)}
+.tv .three .headline{left:0;top:154px;width:1920px;text-align:center}
+.tv .three .title,.tv .three .script{display:inline-block;margin:0 13px;font-size:94px;letter-spacing:-4px}
+.tv .three .flagbox{position:absolute;right:127px;top:-58px;font-size:30px}
+.tv .three .album{left:243px;top:320px;gap:49px}
+.tv .three .portrait{width:445px}
+.tv .three .window{height:452px}
+.tv .three .caption{min-height:83px;font-size:49px}
+.tv .three .face{object-position:50% 22%}
+.tv .intro .title,.tv .party .title{font-size:107px;letter-spacing:-4px}
+.tv .intro .script,.tv .party .script{font-size:105px;letter-spacing:-4px}
+.tv .intro .headline,.tv .party .headline{top:329px}
+.tv .intro .album,.tv .party .album{top:176px}
+.tv .intro .window,.tv .party .window{height:700px}
+.tv .party .title{font-size:116px}
+.tv .captionless .portrait{padding:12px}
+.tv .subtitle{font:500 35px/1.35 Out;color:#4d5352;margin-top:8px;letter-spacing:0}
+.tv .end .headline{top:240px;left:0;width:100%;text-align:center}
+.tv .end .title{font-size:140px;margin:0}
+.tv .end .script{font-size:152px;margin-top:-17px}
+.tv .end .subtitle{font-size:47px;margin-top:24px;color:#20394a}
+.tv .footer{display:flex;align-items:center;justify-content:center;gap:32px;position:absolute;width:100%;top:754px;font:500 40px Out}
+.tv .footer i{width:10px;height:10px;background:#b57515;border-radius:50%}
+.tv .three .window img{object-position:50% 29%}
+.tv .decor{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none}
+.tv .decor b{position:absolute;display:block;width:13px;height:30px;background:#ecb548;border-radius:2px}
+
+html,body,#screen{margin:0;position:fixed;inset:0;overflow:hidden;background:#0a1015;user-select:none;-webkit-user-select:none}
+#screen{touch-action:manipulation;cursor:none}
+#screen.awake{cursor:default}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0;background:#fcf2dc url(media/peaks.webp) center/cover;overflow:hidden}
+#stage .splash{position:absolute;left:111px;top:72px;width:314px;height:105px}
+#stage .tv{width:1920px;height:1080px}
+#stage .queued{visibility:hidden;z-index:-1}
+#stage .face{display:block}
+video{pointer-events:none}
+video::-webkit-media-controls{display:none!important}
+#controls{position:absolute;bottom:max(5vh,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:5px;padding:6px;background:#0c2237ed;border-radius:44px;box-shadow:0 8px 26px #152b3e36;transition:opacity .22s;z-index:5}
+#controls.hidden{opacity:0;pointer-events:none}
+#controls button{display:grid;place-items:center;width:48px;height:48px;border:none;background:none;color:#fff8eb;cursor:pointer;border-radius:50%;padding:0}
+#controls button:hover,#controls button:focus-visible{background:#ffd47b;color:#102b41;outline:none}
+#controls svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#transport svg{stroke-width:3}
+#controls[hidden]{display:none}
